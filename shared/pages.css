@@ -310,6 +310,9 @@
   background: rgb(255 255 255 / 0.016);
   transition: border-color 0.45s ease, background 0.45s ease;
 }
+.card--full {
+  grid-column: 1 / -1;
+}
 .card:hover {
   border-color: var(--accent-soft);
   background: rgb(255 255 255 / 0.03);

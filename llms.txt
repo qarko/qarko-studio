@@ -32,7 +32,8 @@
 
 ## 포트폴리오 (라이브 데모)
 
-- [QARKO STUDIO 에이전시 랜딩](https://qarko.com/agency-landing/): 다크 에디토리얼, 비대칭 4열 벤토 그리드, 키보드 접근성 모달, 375px 모바일 독.
+- [OBJECT 07 — 3D 라이브 데모](https://qarko.com/3d-showcase/): Three.js·커스텀 GLSL 셰이더·GSAP ScrollTrigger·Lenis로 만든 풀스크린 실시간 3D 쇼케이스. 스크롤 카메라 궤도·분해 뷰, 크롬/세라믹/와이어프레임 재질 전환, 조명 프리셋, 포스터 폴백.
+- [QARKO STUDIO 에이전시 랜딩](https://qarko.com/agency-landing/): 다크 에디토리얼, 비대칭 4열 벤토 그리드, 호버 작업 인덱스, 키보드 접근성 모달, 375px 모바일 독.
 - [CALM AI SaaS 쇼케이스](https://qarko.com/saas-showcase/): 웜 미니멀, 인터랙티브 탭 패널, 요약 체험 시뮬레이터, 반응형 요금제 비교표.
 
 ## 핵심 기술과 품질 기준
@@ -56,3 +57,4 @@
 
 - 30초 견적: https://qarko.com/#quote-invite
 - 이메일: jsy41543665@gmail.com
+- 카카오톡 1:1 상담: http://pf.kakao.com/_npNeX

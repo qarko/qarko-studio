@@ -21,7 +21,22 @@
   var timelineEl = document.getElementById("q-timeline");
   var noteInput = document.getElementById("q-note");
   var MAILTO = "jsy41543665@gmail.com";
+  var KAKAO = "http://pf.kakao.com/_npNeX";
   var lastFocus = null;
+
+  /* Kakao channel: a second way to carry the finished estimate into a chat.
+     Injected here so every page that ships this dialog gets the same link. */
+  var actionsEl = dialog.querySelector(".result-actions");
+  if (actionsEl && !actionsEl.querySelector("[data-kakao]")) {
+    var kakaoEl = document.createElement("a");
+    kakaoEl.className = "btn btn-kakao";
+    kakaoEl.href = KAKAO;
+    kakaoEl.target = "_blank";
+    kakaoEl.rel = "noopener noreferrer";
+    kakaoEl.setAttribute("data-kakao", "");
+    kakaoEl.textContent = "카카오톡 1:1 상담";
+    actionsEl.appendChild(kakaoEl);
+  }
 
   var PROJECT_LABEL = {
     "3d": "3D 인터랙티브 웹",

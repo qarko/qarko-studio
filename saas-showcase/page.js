@@ -1,4 +1,28 @@
 (() => {
+  /* mobile menu + header state */
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const setMenu = (open) => {
+    if (!navToggle || !mobileMenu) return;
+    navToggle.setAttribute("aria-expanded", String(open));
+    mobileMenu.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    navToggle.querySelector(".sr-only").textContent = open ? "메뉴 닫기" : "메뉴 열기";
+  };
+  navToggle?.addEventListener("click", () => setMenu(navToggle.getAttribute("aria-expanded") !== "true"));
+  mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+  window.matchMedia("(min-width: 1081px)").addEventListener("change", (event) => {
+    if (event.matches) setMenu(false);
+  });
+
+  const header = document.querySelector(".site-header");
+  const onScroll = () => header?.classList.toggle("is-stuck", window.scrollY > 20);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
   const samples = {
     launch: {
       text: "#제품팀 · 예시 메시지\n새 대시보드 공개 전에 모바일 차트 확인이 필요해요. 디자인팀은 빈 화면 문구를 검토해 주세요. 변경 내역은 출시 노트에 모아 주세요.",

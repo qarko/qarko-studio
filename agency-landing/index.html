@@ -2,157 +2,225 @@
 <html lang="ko" data-theme="dark">
   <head>
     <meta charset="utf-8">
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-   >
-    <meta
-      name="description"
-      content="QARKO STUDIO — 작은 디테일, 큰 차이 — 독립 실행 포트폴리오 콘셉트 데모"
-   >
-    <title>QARKO STUDIO — 작은 디테일, 큰 차이</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="QARKO STUDIO — 공간을 짓듯 웹을 짓는 에디토리얼 스튜디오. 정교한 그리드와 타이포그래피로 브랜드 사이트를 설계하는 콘셉트 데모.">
+    <title>QARKO STUDIO — 공간을 짓듯, 웹을 짓습니다</title>
+    <link rel="preload" href="../shared/fonts/pretendard-korean-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../shared/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../shared/tokens.css">
     <link rel="stylesheet" href="../shared/compiled.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="./style.css">
+    <script src="../shared/vendor/motion/gsap.min.js" defer></script>
+    <script src="../shared/vendor/motion/ScrollTrigger.min.js" defer></script>
+    <script src="../shared/vendor/motion/lenis.min.js" defer></script>
+    <script src="../shared/motion.js" defer></script>
     <script src="../shared/interactions.js" defer></script>
+    <script src="./page.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">본문으로 이동</a
-    ><noscript
-      ><p class="noscript">
-        JavaScript가 꺼져 있습니다. 모든 소개 내용을 읽을 수 있지만, 체험 및
-        문의 내용 확인 기능은 JavaScript가 필요합니다. 문의는 전송되지 않습니다.
-      </p></noscript
-    >
+    <a class="skip-link" href="#main">본문으로 이동</a>
+    <noscript>
+      <p class="noscript">
+        JavaScript가 꺼져 있습니다. 모든 소개 내용은 읽을 수 있지만, 상담 창과 작품 미리보기는 JavaScript가 필요합니다. 문의는 전송되지 않습니다.
+      </p>
+    </noscript>
+
     <header class="site-header container">
-      <a class="wordmark" href="#main"
-        ><span class="brand-mark" aria-hidden="true">Q</span>QARKO STUDIO<span
-          class="studio-dot"
-          aria-hidden="true"
-        ></span
-      ></a>
-      <nav aria-label="주요 메뉴">
-        <a href="#work">Work</a><a href="#capabilities">Capabilities</a
-        ><a href="#process">Process</a>
+      <a class="wordmark" href="#main" aria-label="QARKO STUDIO 홈">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-name">QARKO<em>STUDIO</em></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#work"><span>01</span>작업</a>
+        <a href="#capabilities"><span>02</span>역량</a>
+        <a href="#process"><span>03</span>프로세스</a>
+        <a href="#contact"><span>04</span>문의</a>
       </nav>
-      <button
-        class="button button--quiet header-cta"
-        type="button"
-        data-open-inquiry
-        disabled
-      >
+      <button class="button button--quiet header-cta" type="button" data-open-inquiry disabled>
         프로젝트 상담
-        <img
-          src="../shared/icons/arrow-up-right.svg"
-          width="20"
-          height="20"
-          alt=""
-       >
+        <img src="../shared/icons/arrow-up-right.svg" width="20" height="20" alt="">
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
       </button>
     </header>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="모바일 메뉴">
+        <a href="#work"><span>01</span>작업</a>
+        <a href="#capabilities"><span>02</span>역량</a>
+        <a href="#process"><span>03</span>프로세스</a>
+        <a href="#contact"><span>04</span>문의</a>
+      </nav>
+      <button class="button button--primary" type="button" data-open-inquiry disabled>프로젝트 상담</button>
+    </div>
+
     <main id="main" tabindex="-1">
       <section class="hero container" aria-labelledby="hero-title">
-        <div class="hero-top">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Independent
-            digital studio · Seoul / Everywhere
-          </p>
-          <span class="mono muted">DESIGN × ENGINEERING</span>
-        </div>
         <div class="hero-grid">
-          <div>
+          <div class="hero-copy">
+            <p class="eyebrow" data-reveal>
+              <span class="status-dot" aria-hidden="true"></span>
+              Independent design &amp; build studio · Daejeon / Everywhere
+            </p>
             <h1 id="hero-title">
-              좋은 인상에서,<br><span>좋은 경험으로.</span>
+              <span class="line"><span>공간을 짓듯,</span></span>
+              <span class="line"><span><em>웹</em>을 짓습니다.</span></span>
             </h1>
-            <p class="hero-value">
-              정교한 디자인 감각과 최정상 프론트엔드 엔지니어링이 만드는 <span class="keep-together">에이전시급 웹</span>
+            <p class="hero-value" data-reveal data-reveal-delay="0.1">
+              구조를 세우고, 재료를 고르고, 빛의 각도를 정합니다.<br>
+              브랜드의 태도가 화면의 문법이 되도록.
             </p>
-            <p class="muted hero-description">
-              브랜드가 가진 한 끗을 발견하고,<br>빠르고 명료하게 작동하는
-              디지털 경험으로 만듭니다.
-            </p>
-            <div class="button-row">
-              <button
-                class="button button--primary"
-                type="button"
-                data-open-inquiry
-                disabled
-              >
+            <div class="button-row" data-reveal data-reveal-delay="0.16">
+              <button class="button button--primary" type="button" data-open-inquiry disabled>
                 프로젝트 이야기하기
-                <img
-                  src="../shared/icons/arrow-up-right.svg"
-                  width="20"
-                  height="20"
-                  alt=""
-               ></button
-              ><a class="text-link" href="#work"
-                >작업 둘러보기 <span aria-hidden="true">↘</span></a
-              >
+                <img src="../shared/icons/arrow-up-right.svg" width="20" height="20" alt="">
+              </button>
+              <a class="text-link" href="#work">작업 둘러보기 <span aria-hidden="true">↘</span></a>
             </div>
           </div>
-          <div
-            class="hero-art"
-            role="img"
-            aria-label="정교한 그리드 위에 배치된 QARKO 웹 인터페이스 콘셉트"
-          >
-            <div class="art-corner mono">Q / DIGITAL CRAFT</div>
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="art-q">Q</div>
-            <div class="art-window">
-              <span class="window-dot"></span><span class="window-dot"></span
-              ><span class="window-dot"></span>
-              <div class="art-lines">
-                <span></span><span></span><span></span>
+
+          <div class="hero-art" data-parallax-scope>
+            <div class="hero-art__frame" data-parallax="0.06">
+              <div class="facade" aria-hidden="true">
+                <div class="facade__sky"></div>
+                <div class="facade__slab facade__slab--a"></div>
+                <div class="facade__slab facade__slab--b"></div>
+                <div class="facade__slab facade__slab--c"></div>
+                <div class="facade__grid"></div>
+                <div class="facade__light"></div>
+                <div class="facade__figure"></div>
               </div>
-              <div class="art-chart">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <div class="hero-art__meta">
+                <span class="mono">STUDY 01 — HANNAM</span>
+                <span class="mono">CONCRETE / GLASS / LIGHT</span>
               </div>
             </div>
-            <span class="art-caption mono"
-              >THOUGHTFULLY DESIGNED.<br>PRECISELY BUILT.</span
-            >
+            <p class="hero-art__caption">
+              <b aria-hidden="true">Q</b>
+              건축의 도면을 읽는 방식으로 인터페이스를 설계합니다. 여백은 재료이고, 그리드는 구조입니다.
+            </p>
           </div>
         </div>
-        <div class="hero-bottom mono">
-          <span>BRAND WEBSITES / DIGITAL PRODUCTS / AUTOMATION</span
-          ><span>SCROLL TO EXPLORE ↓</span>
+
+        <div class="hero-foot">
+          <ul class="hero-index" aria-label="스튜디오 기준">
+            <li><b data-count="100" data-count-suffix="%">100%</b><span>반응형 구현</span></li>
+            <li><b data-count="3">3</b><span>단계 프로세스</span></li>
+            <li><b data-count="4">4</b><span>작업 유형</span></li>
+            <li><b data-count="16.7" data-count-decimals="1">16.7</b><span>ms 프레임 예산</span></li>
+          </ul>
+          <p class="hero-note mono">SCROLL TO EXPLORE — <span aria-hidden="true">↓</span></p>
         </div>
       </section>
-      <section
-        id="capabilities"
-        class="section container"
-        aria-labelledby="capabilities-title"
-      >
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>BRAND WEBSITES</span><i>✳</i><span>DIGITAL PRODUCTS</span><i>✳</i><span>MOTION &amp; 3D</span><i>✳</i><span>AUTOMATION</span><i>✳</i>
+          <span>BRAND WEBSITES</span><i>✳</i><span>DIGITAL PRODUCTS</span><i>✳</i><span>MOTION &amp; 3D</span><i>✳</i><span>AUTOMATION</span><i>✳</i>
+        </div>
+      </div>
+
+      <section id="work" class="section container" aria-labelledby="work-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">01 / Capabilities</p>
-            <h2 id="capabilities-title">
-              보이는 곳부터,<br>보이지 않는 곳까지.
-            </h2>
+            <p class="eyebrow">01 / Selected explorations</p>
+            <h2 id="work-title">다른 문제,<br>다른 해답.</h2>
           </div>
           <p class="muted">
-            아름다운 화면과 단단한 구조.<br>좋은 웹사이트에 필요한 두 가지를
-            함께 설계합니다.
+            가능성을 보여 주기 위해 직접 설계한 가상 프로젝트입니다.<br>
+            실제 고객 작업이나 성과가 아닙니다.
           </p>
         </div>
-        <div class="bento">
-          <article class="card card--hero">
-            <span class="tag">01 · Responsive interface</span>
-            <h3>어떤 화면에서도<br>흐트러지지 않는 경험.</h3>
-            <p class="muted">
-              정보의 순서와 읽는 리듬을 기기마다 다시 생각합니다.
-            </p>
+
+        <div class="work-list" data-work-list>
+          <a class="work-row" href="#contact" data-preview="folio">
+            <span class="work-row__idx mono">01</span>
+            <span class="work-row__title">Folio<em>자산을 읽는 새로운 방식</em></span>
+            <span class="work-row__meta mono">Fintech dashboard</span>
+            <span class="work-row__year mono">2026</span>
+            <span class="work-row__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-row" href="#contact" data-preview="ootd">
+            <span class="work-row__idx mono">02</span>
+            <span class="work-row__title">OOTD<em>매일의 취향</em></span>
+            <span class="work-row__meta mono">Fashion commerce</span>
+            <span class="work-row__year mono">2026</span>
+            <span class="work-row__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-row" href="#contact" data-preview="relay">
+            <span class="work-row__idx mono">03</span>
+            <span class="work-row__title">Relay<em>사람이 결정하는 자동화</em></span>
+            <span class="work-row__meta mono">Workflow product</span>
+            <span class="work-row__year mono">2025</span>
+            <span class="work-row__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-row" href="#contact" data-preview="atelier">
+            <span class="work-row__idx mono">04</span>
+            <span class="work-row__title">Atelier<em>재료를 고르는 일</em></span>
+            <span class="work-row__meta mono">Editorial archive</span>
+            <span class="work-row__year mono">2025</span>
+            <span class="work-row__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="work-preview" data-work-preview aria-hidden="true">
+          <div class="work-preview__card" data-preview-card="folio">
+            <div class="preview-art preview-art--folio">
+              <span class="mono">FOLIO / OVERVIEW</span>
+              <strong>₩12,480,000</strong>
+              <div class="preview-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="work-preview__card" data-preview-card="ootd">
+            <div class="preview-art preview-art--ootd">
+              <span class="preview-word">OOTD.</span>
+              <span class="mono">COLLECTION / 001</span>
+            </div>
+          </div>
+          <div class="work-preview__card" data-preview-card="relay">
+            <div class="preview-art preview-art--relay">
+              <span class="mono">RELAY / FLOW</span>
+              <div class="preview-flow"><i></i><b aria-hidden="true">→</b><i></i><b aria-hidden="true">→</b><i></i></div>
+            </div>
+          </div>
+          <div class="work-preview__card" data-preview-card="atelier">
+            <div class="preview-art preview-art--atelier">
+              <span class="preview-word">ATELIER</span>
+              <span class="mono">MATERIAL / 12</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="section container" aria-labelledby="capabilities-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / Capabilities</p>
+            <h2 id="capabilities-title">보이는 곳부터,<br>보이지 않는 곳까지.</h2>
+          </div>
+          <p class="muted">
+            아름다운 화면과 단단한 구조.<br>
+            좋은 웹사이트에 필요한 두 가지를 함께 설계합니다.
+          </p>
+        </div>
+
+        <div class="bento" data-reveal-group>
+          <article class="card card--wide card--media">
+            <div class="card-head">
+              <span class="tag">01 · Responsive interface</span>
+              <span class="mono muted">GRID / 12 COL</span>
+            </div>
+            <div class="card-copy">
+              <h3>어떤 화면에서도<br>흐트러지지 않는 경험.</h3>
+              <p class="muted">정보의 순서와 읽는 리듬을 기기마다 다시 생각합니다. 320px에서 1920px까지 같은 문법으로.</p>
+            </div>
             <div class="device-composition" aria-hidden="true">
               <div class="desktop-mock">
                 <div class="mock-nav">form &amp; function <span>↗︎</span></div>
-                <div class="mock-title">
-                  Made for<br><em>every screen.</em>
-                </div>
-                <div class="mock-shapes">
-                  <span></span><span></span><span></span>
-                </div>
+                <div class="mock-title">Made for<br><em>every screen.</em></div>
+                <div class="mock-shapes"><span></span><span></span><span></span></div>
               </div>
               <div class="phone-mock">
                 <span>f / f</span><strong>Less,<br>but<br>better.</strong>
@@ -160,187 +228,84 @@
               </div>
             </div>
           </article>
-          <article class="card card--wide">
-            <div class="card-kicker">
-              <img
-                src="../shared/icons/zap.svg"
-                alt=""
-                width="24"
-                height="24"
-             ><span class="mono muted">02 / Performance + SEO</span>
-            </div>
-            <h3>빠른 첫인상. 찾기 쉬운 구조.</h3>
-            <p class="muted">
-              가벼운 자산, 시맨틱 HTML, 검색을 위한 메타데이터. 기본을 성실하게
-              다룹니다.
-            </p>
-            <div class="signal-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span
-              ><span></span><span></span><span></span><span></span>
-            </div>
-            <p class="mono muted">MEASURE → REFINE → VERIFY</p>
+
+          <article class="card card--stack">
+            <span class="tag">02 · Performance</span>
+            <h3>빠른 첫인상.</h3>
+            <p class="muted">가벼운 자산, 시맨틱 HTML, 예산 안의 모션. 기본을 성실하게 다룹니다.</p>
+            <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <p class="mono muted small">MEASURE → REFINE → VERIFY</p>
           </article>
-          <article class="card">
-            <img
-              src="../shared/icons/workflow.svg"
-              alt=""
-              width="28"
-              height="28"
-           >
+
+          <article class="card card--stack">
+            <span class="tag">03 · Automation</span>
             <h3>반복은 줄이고.</h3>
-            <p class="muted">
-              요청에서 검토까지, 팀에 맞는 자동화 흐름을 연결합니다.
-            </p>
-            <p class="mono accent">INPUT → REVIEW → ACTION</p>
+            <p class="muted">요청에서 검토까지, 팀에 맞는 흐름을 연결합니다.</p>
+            <p class="mono accent small">INPUT → REVIEW → ACTION</p>
           </article>
-          <article class="card">
-            <img src="../shared/icons/scan.svg" alt="" width="28" height="28">
-            <h3>디테일은 더하고.</h3>
-            <p class="muted">
-              타이포, 키보드 탐색, 작은 상태 변화까지 세심하게.
-            </p>
-            <div class="craft-swatch" aria-hidden="true">
-              Aa <span>가</span><small>PRECISE BY DEFAULT</small>
+
+          <article class="card card--wide card--type">
+            <div class="card-head">
+              <span class="tag">04 · Craft</span>
+              <span class="mono muted">TYPE / MOTION / STATE</span>
             </div>
-          </article>
-        </div>
-      </section>
-      <section id="work" class="section container" aria-labelledby="work-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">02 / Selected explorations</p>
-            <h2 id="work-title">다른 문제,<br>다른 해답.</h2>
-          </div>
-          <p class="muted">
-            가능성을 보여 주기 위해 직접 설계한 가상 프로젝트입니다. 실제 고객
-            작업이나 성과가 아닙니다.
-          </p>
-        </div>
-        <div class="works">
-          <article class="work-card">
-            <div
-              class="work-art finance-art"
-              role="img"
-              aria-label="수입과 지출을 명료하게 보여 주는 가상의 핀테크 대시보드"
-            >
-              <div class="finance-panel">
-                <p class="mono">folio / overview <span>↗︎</span></p>
-                <p class="muted">나의 자산 · 예시 데이터</p>
-                <strong class="numeric">₩12,480,000</strong>
-                <div class="finance-chart">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-                <p class="mono">JAN — AUG / SAMPLE</p>
-              </div>
+            <div class="card-copy">
+              <h3>디테일은 더하고.</h3>
+              <p class="muted">타이포, 키보드 탐색, 작은 상태 변화까지. 마지막 5%가 인상을 결정합니다.</p>
             </div>
-            <div class="work-meta">
-              <h3>Folio — 자산을 읽는 새로운 방식</h3>
-              <span class="tag">가상 프로젝트 / Concept</span>
+            <div class="type-specimen" aria-hidden="true">
+              <span class="specimen-a">Aa</span>
+              <span class="specimen-k">가</span>
+              <span class="specimen-mono mono">PRECISE BY DEFAULT</span>
             </div>
-            <p class="muted">
-              핀테크 대시보드 · 복잡한 금융 정보를 하나의 읽기 흐름으로.
-            </p>
-          </article>
-          <article class="work-card">
-            <div
-              class="work-art fashion-art"
-              role="img"
-              aria-label="뉴트럴 컬러 의류를 그래픽 형태로 표현한 가상 패션 스토어"
-            >
-              <span class="fashion-word">OOTD.</span>
-              <div class="garment"></div>
-              <p class="mono">A QUIETER WARDROBE.<br>COLLECTION / 001</p>
-              <span class="fashion-sticker">Everyday,<br>considered.</span>
-            </div>
-            <div class="work-meta">
-              <h3>OOTD — 매일의 취향</h3>
-              <span class="tag">가상 프로젝트 / Concept</span>
-            </div>
-            <p class="muted">
-              패션 커머스 · 상품의 질감과 브랜드의 태도를 전하는 스토어.
-            </p>
-          </article>
-          <article class="work-card work-card--wide">
-            <div
-              class="work-art agent-art"
-              role="img"
-              aria-label="접수, 분류, 검토 세 단계를 연결하는 가상 자동화 워크플로 화면"
-            >
-              <div>
-                <p class="mono">relay / WORKFLOW BUILDER</p>
-                <h4>Give the busywork<br>a better route.</h4>
-              </div>
-              <div class="flow-nodes">
-                <span>01<br><strong>요청 접수</strong></span
-                ><b aria-hidden="true">→</b
-                ><span>02<br><strong>맥락 정리</strong></span
-                ><b aria-hidden="true">→</b
-                ><span>03<br><strong>사람의 검토</strong></span>
-              </div>
-            </div>
-            <div class="work-meta">
-              <h3>Relay — 사람이 결정하는 자동화</h3>
-              <span class="tag">가상 프로젝트 / Concept</span>
-            </div>
-            <p class="muted">
-              자동화 솔루션 · 워크플로의 각 단계를 직관적으로 이해하고 검토하는
-              인터페이스.
-            </p>
           </article>
         </div>
       </section>
-      <section
-        id="process"
-        class="section container"
-        aria-labelledby="process-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">03 / How we work</p>
-            <h2 id="process-title">
-              좋은 결과에는<br>분명한 과정이 있습니다.
-            </h2>
-          </div>
-          <p class="muted">
-            모호한 아이디어를 구체적인 결과물로.<br>매 단계 함께 확인하고,
-            다음으로 나아갑니다.
-          </p>
+
+      <section id="process" class="section container process" aria-labelledby="process-title">
+        <div class="process__aside">
+          <p class="eyebrow">03 / How we work</p>
+          <h2 id="process-title">좋은 결과에는<br>분명한 과정이 있습니다.</h2>
+          <p class="muted">모호한 아이디어를 구체적인 결과물로. 매 단계 함께 확인하고 다음으로 나아갑니다.</p>
         </div>
-        <div class="three-grid process">
-          <article>
+        <ol class="process__steps">
+          <li>
             <span class="mono accent">01 / DISCOVER</span>
             <h3>질문에서 시작합니다.</h3>
-            <p class="muted">
-              목표, 사용자, 콘텐츠와 필요한 기능을 정리하고 범위와 일정을
-              합의합니다.
-            </p>
-          </article>
-          <article>
-            <span class="mono accent">02 / DESIGN &amp; BUILD</span>
-            <h3>방향을 정하고 만듭니다.</h3>
-            <p class="muted">
-              구조와 시각 방향을 먼저 확인한 뒤, 실제 작동하는 화면으로
-              발전시킵니다.
-            </p>
-          </article>
-          <article>
-            <span class="mono accent">03 / VALIDATE &amp; HANDOFF</span>
+            <p class="muted">목표, 사용자, 콘텐츠와 필요한 기능을 정리하고 범위와 일정을 합의합니다.</p>
+            <span class="process__week mono">WEEK 01</span>
+          </li>
+          <li>
+            <span class="mono accent">02 / DESIGN</span>
+            <h3>방향을 정합니다.</h3>
+            <p class="muted">구조와 시각 방향을 먼저 확인합니다. 화면보다 문법을 먼저 합의합니다.</p>
+            <span class="process__week mono">WEEK 01–02</span>
+          </li>
+          <li>
+            <span class="mono accent">03 / BUILD</span>
+            <h3>작동하는 화면으로.</h3>
+            <p class="muted">시안을 실제 반응형 코드로 옮기고, 모션과 상태를 붙입니다.</p>
+            <span class="process__week mono">WEEK 02–03</span>
+          </li>
+          <li>
+            <span class="mono accent">04 / VALIDATE</span>
             <h3>마지막 사용 경험까지.</h3>
-            <p class="muted">
-              모바일, 키보드와 주요 동작을 점검하고 편집 위치와 운영 문서를
-              전달합니다.
-            </p>
-          </article>
-        </div>
-        <div class="pricing-intro">
-          <h3>시작점을 위한 패키지.</h3>
-          <p class="muted">
-            포트폴리오용 예시 견적 · 최종 금액과 일정은 프로젝트 범위에 따라
-            별도 협의합니다.
-          </p>
+            <p class="muted">모바일·키보드·주요 동작을 점검하고 편집 위치와 운영 문서를 전달합니다.</p>
+            <span class="process__week mono">WEEK 03–04</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section container pricing" aria-labelledby="pricing-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">04 / Packages</p>
+            <h2 id="pricing-title">시작점을 위한 패키지.</h2>
+          </div>
+          <p class="muted">포트폴리오용 예시 견적입니다. 최종 금액과 일정은 프로젝트 범위에 따라 별도 협의합니다.</p>
         </div>
         <div class="three-grid">
-          <article class="card">
+          <article class="card price-card">
             <p class="eyebrow">Landing</p>
             <h3>하나의 메시지를 선명하게.</h3>
             <p class="price">₩500,000<small> 부터 / 예시</small></p>
@@ -350,7 +315,7 @@
               <li>합의한 범위 내 수정 2회</li>
             </ul>
           </article>
-          <article class="card featured">
+          <article class="card price-card featured">
             <p class="eyebrow">Business</p>
             <h3>브랜드의 이야기를 충분히.</h3>
             <p class="price">₩800,000<small> 부터 / 예시</small></p>
@@ -360,7 +325,7 @@
               <li>합의한 범위 내 수정 2회</li>
             </ul>
           </article>
-          <article class="card">
+          <article class="card price-card">
             <p class="eyebrow">Automation</p>
             <h3>팀의 일하는 방식에 맞게.</h3>
             <p class="price">별도 협의</p>
@@ -372,104 +337,71 @@
           </article>
         </div>
         <p class="form-note">
-          도메인·호스팅·유료 도구·외부 API 비용, 촬영·카피라이팅·운영 유지보수는
-          제외됩니다. 세금 포함 여부와 최종 범위는 실제 계약에서 확정합니다.
+          도메인·호스팅·유료 도구·외부 API 비용, 촬영·카피라이팅·운영 유지보수는 제외됩니다. 세금 포함 여부와 최종 범위는 실제 계약에서 확정합니다.
         </p>
       </section>
-      <section
-        id="contact"
-        class="section container contact-section"
-        aria-labelledby="contact-title"
-      >
-        <p class="eyebrow">Let’s make something considered.</p>
-        <h2 id="contact-title">당신의 다음 장면을<br>함께 만들어 볼까요?</h2>
-        <button
-          class="button button--primary"
-          type="button"
-          data-open-inquiry
-          disabled
-        >
-          프로젝트 이야기하기
-          <img
-            src="../shared/icons/arrow-up-right.svg"
-            width="20"
-            height="20"
-            alt=""
-         >
-        </button>
-        <p class="form-note">
-          콘셉트 포트폴리오 · 문의 작성은 로컬 데모입니다.
-        </p>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="container contact__inner">
+          <p class="eyebrow">Let’s make something considered.</p>
+          <h2 id="contact-title">당신의 다음 장면을<br>함께 만들어 볼까요?</h2>
+          <div class="button-row">
+            <button class="button button--primary" type="button" data-open-inquiry disabled>
+              프로젝트 이야기하기
+              <img src="../shared/icons/arrow-up-right.svg" width="20" height="20" alt="">
+            </button>
+            <a class="text-link" href="../saas-showcase/index.html">다른 데모 — CALM AI ↗︎</a>
+          </div>
+          <p class="form-note">콘셉트 포트폴리오 · 문의 작성은 로컬 데모입니다.</p>
+        </div>
       </section>
     </main>
+
     <footer class="site-footer container">
-      <p>© QARKO STUDIO · Concept portfolio</p>
-      <a href="../saas-showcase/index.html">다른 데모 — CALM AI ↗︎</a
-      ><a href="#main">맨 위로 ↑</a>
+      <div class="footer-grid">
+        <div>
+          <span class="brand-name brand-name--footer">QARKO<em>STUDIO</em></span>
+          <p class="muted small">공간을 짓는 방식으로 웹을 만드는 독립 스튜디오의 콘셉트 포트폴리오.</p>
+        </div>
+        <nav aria-label="데모 목록">
+          <p class="mono muted small">DEMOS</p>
+          <a href="../3d-showcase/">3D 라이브 데모</a>
+          <a href="../saas-showcase/index.html">CALM AI</a>
+          <a href="../index.html">qarko.com</a>
+        </nav>
+        <div>
+          <p class="mono muted small">CONTACT</p>
+          <a href="mailto:jsy41543665@gmail.com">jsy41543665@gmail.com</a>
+          <a href="http://pf.kakao.com/_npNeX" target="_blank" rel="noopener noreferrer">카카오톡 1:1 상담</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© QARKO STUDIO · Concept portfolio</span>
+        <a href="#main">맨 위로 ↑</a>
+      </div>
     </footer>
+
     <nav class="mobile-dock" aria-label="빠른 메뉴">
-      <a href="#work">작업 보기 ↗︎</a
-      ><button
-        class="button button--primary"
-        type="button"
-        data-open-inquiry
-        disabled
-      >
-        프로젝트 상담 ↗︎
-      </button>
+      <a href="#work">작업 보기 ↗︎</a>
+      <button class="button button--primary" type="button" data-open-inquiry disabled>프로젝트 상담 ↗︎</button>
     </nav>
-    <dialog
-      class="sheet"
-      aria-labelledby="inquiry-title"
-      aria-describedby="inquiry-description"
-    >
+
+    <dialog class="sheet" aria-labelledby="inquiry-title" aria-describedby="inquiry-description">
       <div class="sheet-heading">
         <h2 id="inquiry-title" tabindex="-1">프로젝트 이야기하기</h2>
         <button class="button" type="button" data-close>닫기</button>
       </div>
-      <p id="inquiry-description">
-        아이디어의 출발점을 함께 정리해 보세요. 실제 상담 신청이 아닌 입력 확인
-        데모입니다.
-      </p>
+      <p id="inquiry-description">아이디어의 출발점을 함께 정리해 보세요. 실제 상담 신청이 아닌 입력 확인 데모입니다.</p>
       <form class="inquiry-form" data-local-form>
-        <label for="sheet-email">이메일 (필수)</label
-        ><input
-          id="sheet-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          required
-          aria-describedby="sheet-note sheet-error"
-       ><label for="sheet-team">팀 / 회사 (필수)</label
-        ><input
-          id="sheet-team"
-          name="team"
-          type="text"
-          autocomplete="organization"
-          required
-          maxlength="100"
-       ><label for="sheet-goal">어떤 일을 해결하고 싶으신가요? (필수)</label
-        ><textarea
-          id="sheet-goal"
-          name="goal"
-          rows="3"
-          required
-          maxlength="1000"
-          aria-describedby="sheet-note sheet-error"
-        ></textarea>
-        <p id="sheet-note" class="form-note">
-          로컬 입력 확인 데모입니다. 입력은 네트워크로 전송되거나 저장되지
-          않습니다. 실제 개인정보 대신 예시를 입력해 주세요.
-        </p>
+        <label for="sheet-email">이메일 (필수)</label>
+        <input id="sheet-email" name="email" type="email" autocomplete="email" required aria-describedby="sheet-note sheet-error">
+        <label for="sheet-team">팀 / 회사 (필수)</label>
+        <input id="sheet-team" name="team" type="text" autocomplete="organization" required maxlength="100">
+        <label for="sheet-goal">어떤 일을 해결하고 싶으신가요? (필수)</label>
+        <textarea id="sheet-goal" name="goal" rows="3" required maxlength="1000" aria-describedby="sheet-note sheet-error"></textarea>
+        <p id="sheet-note" class="form-note">로컬 입력 확인 데모입니다. 입력은 네트워크로 전송되거나 저장되지 않습니다. 실제 개인정보 대신 예시를 입력해 주세요.</p>
         <p id="sheet-error" class="form-error" data-error role="alert"></p>
-        <button
-          class="button button--primary"
-          type="submit"
-          data-submit
-          disabled
-        >
-          문의 내용 확인
-        </button>
+        <button class="button button--primary" type="submit" data-submit disabled>문의 내용 확인</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </dialog>
