@@ -230,6 +230,9 @@ img {
 .hero-live .hero-poster {
   opacity: 0;
 }
+.hero-stage.poster-off .hero-poster {
+  display: none;
+}
 
 .vignette {
   position: absolute;
