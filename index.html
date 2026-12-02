@@ -28,6 +28,7 @@
   <link rel="preload" href="./shared/fonts/hub/qk-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./shared/fonts/hub/qk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./shared/hub.css">
+  <link rel="stylesheet" href="./shared/pages.css">
 
   <script type="application/ld+json">
   {
@@ -120,7 +121,7 @@
         "name": "3D를 넣으면 사이트가 느려지거나 검색에 불리해지나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "구조를 분리하면 불리하지 않습니다. 제목·본문·링크는 일반 HTML로 먼저 그려지고 3D는 그 뒤에 얹히며, 본문 전체를 이미지나 캔버스로 만들지 않습니다. 로딩은 자바스크립트 예산과 프레임 예산 16.7ms를 먼저 정해 두고 맞춥니다."
+          "text": "구조를 분리하면 불리하지 않습니다. 제목·본문·링크는 일반 HTML로 먼저 그려지고 3D는 그 뒤에 얹히며, 본문 전체를 이미지나 캔버스로 만들지 않습니다. 로딩은 자바스크립트 예산과 프레임 예산(16.7ms)을 먼저 정해 두고 맞춥니다."
         }
       },
       {
@@ -128,7 +129,7 @@
         "name": "모바일에서도 3D가 동작하나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "동작합니다. 픽셀비율 상한 2, 저전력 기기 자동 화질 하향, prefers-reduced-motion 환경에서는 정지 이미지로 대체하는 폴백을 기본으로 넣습니다."
+          "text": "동작합니다. 픽셀비율 상한 2, 저전력 기기 자동 화질 하향, 동작 줄이기(prefers-reduced-motion) 환경에서는 정지 이미지로 대체하는 폴백을 기본으로 넣습니다."
         }
       }
     ]
@@ -155,9 +156,15 @@
   <header class="site-head">
     <a class="mark" href="./" aria-label="QARKO STUDIO 홈">QARKO<span>STUDIO</span></a>
     <div class="head-meta">
-      <a href="#work">Work</a>
+      <nav class="head-nav" aria-label="주요 페이지">
+        <a href="./services/3d-web/">3D 웹</a>
+        <a href="./services/landing-page/">랜딩페이지</a>
+        <a href="./pricing/">가격</a>
+        <a href="./insights/">인사이트</a>
+        <a href="#work">작업</a>
+      </nav>
       <a class="head-cta" href="#quote-invite" data-quote-open>견적 받기</a>
-      <span class="loc"><span class="dot" aria-hidden="true"></span>Studio · Seoul</span>
+      <span class="loc"><span class="dot" aria-hidden="true"></span>Studio · Daejeon</span>
     </div>
   </header>
 
@@ -215,6 +222,7 @@
             <h3>3D 인터랙티브 웹</h3>
             <p>브라우저에서 실시간으로 움직이는 3D 히어로 1개 씬을 기준으로, 마우스와 스크롤에 반응하는 원페이지를 제작합니다. 픽셀비율 상한 2, 프레임 예산 16.7ms, 정지 이미지 폴백이 기본 포함입니다.</p>
             <div class="meta">3~4주 · 250만 원부터<br>씬 추가는 주 단위로 협의</div>
+            <a class="card-go" href="./services/3d-web/">3D 웹 제작 상세 보기 <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="svc-card">
@@ -222,6 +230,7 @@
             <h3>반응형 홈페이지·랜딩</h3>
             <p>기업·브랜드 소개부터 SaaS 랜딩까지, 정보 구조를 먼저 세우고 레이아웃과 카피를 맞춥니다. 기본 SEO(타이틀·메타·OG·사이트맵)와 375px 모바일 최적화가 포함됩니다.</p>
             <div class="meta">최대 10페이지 · 7일<br>299,000원부터</div>
+            <a class="card-go" href="./services/landing-page/">랜딩페이지 제작 상세 보기 <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="svc-card">
@@ -229,6 +238,7 @@
             <h3>리뉴얼·성능 개선</h3>
             <p>이미 있는 사이트의 구조·속도·검색 마크업을 다시 잡습니다. Core Web Vitals, 이미지 포맷, 구조화 데이터, 접근성 위반을 실측으로 점검하고 개선 내역을 문서로 남깁니다.</p>
             <div class="meta">7~21일 · 범위에 따라 견적</div>
+            <a class="card-go" href="./pricing/">리뉴얼 범위와 견적 기준 <span aria-hidden="true">→</span></a>
           </article>
         </div>
 
@@ -255,6 +265,7 @@
           </div>
         </div>
         <p class="price-note">표기 가격은 패키지 기준이며 페이지 수와 기능 범위에 따라 조정됩니다. 3D 인터랙티브 웹은 250만 원부터 별도 견적입니다.</p>
+        <a class="card-go" href="./pricing/">패키지별 범위·옵션 단가·수정 15회 기준 보기 <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -360,6 +371,7 @@
             <p>동작합니다. 픽셀비율 상한 2, 저전력 기기 자동 화질 하향, 동작 줄이기(prefers-reduced-motion) 환경에서는 정지 이미지로 대체하는 폴백을 기본으로 넣습니다.</p>
           </details>
         </div>
+        <p class="faq-more">3D 웹의 성능 기준은 <a href="./services/3d-web/">3D 인터랙티브 웹</a>, 랜딩페이지의 전환 구조는 <a href="./services/landing-page/">랜딩페이지 제작</a>, 비용 기준은 <a href="./insights/">인사이트</a>에서 더 자세히 다룹니다.</p>
       </div>
     </section>
 
@@ -381,11 +393,41 @@
   </main>
 
   <footer class="site-foot">
-    <div class="wrap foot-row">
-      <span class="mark">QARKO<span>STUDIO</span></span>
-      <a class="foot-mail" href="mailto:jsy41543665@gmail.com">jsy41543665@gmail.com</a>
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="mark">QARKO<span>STUDIO</span></span>
+        <p>Three.js·WebGL2 실시간 3D와 GSAP 스크롤 인터랙션으로 기획·디자인·개발을 한 흐름으로 진행하는 웹 제작 스튜디오입니다.</p>
+        <p><a href="mailto:jsy41543665@gmail.com">jsy41543665@gmail.com</a></p>
+      </div>
+      <div class="foot-col">
+        <h2>서비스</h2>
+        <ul>
+          <li><a href="./services/3d-web/">3D 인터랙티브 웹</a></li>
+          <li><a href="./services/landing-page/">랜딩페이지 제작</a></li>
+          <li><a href="./pricing/">가격과 범위</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>읽을거리</h2>
+        <ul>
+          <li><a href="./insights/">인사이트 전체</a></li>
+          <li><a href="./insights/3d-web-cost-and-performance/">3D 웹 비용과 성능</a></li>
+          <li><a href="./insights/high-converting-landing-page-structure/">랜딩페이지 구조</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>작업</h2>
+        <ul>
+          <li><a href="./agency-landing/">에이전시 랜딩 데모</a></li>
+          <li><a href="./saas-showcase/">CALM AI 쇼케이스</a></li>
+          <li><a href="./llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-legal">
       <span>© 2026 QARKO STUDIO. All rights reserved.</span>
-      <span>Studio · Seoul</span>
+      <span>대전 대면 상담 · 서울·전국 원격</span>
+      <span>연락처는 견적 회신에만 사용합니다</span>
     </div>
   </footer>
 

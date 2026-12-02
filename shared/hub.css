@@ -746,6 +746,93 @@ img {
   }
 }
 
+/* ---------------- multi-page header ---------------- */
+
+.site-head {
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+.site-head.is-stuck {
+  background: rgb(7 8 11 / 0.74);
+  border-bottom: 1px solid var(--line-soft);
+  backdrop-filter: blur(16px) saturate(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+}
+.head-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.7rem);
+}
+.head-nav a {
+  position: relative;
+  padding-bottom: 0.2rem;
+  color: inherit;
+  text-decoration: none;
+}
+.head-nav a:hover,
+.head-nav a:focus-visible {
+  color: var(--paper);
+}
+.head-nav a[aria-current="page"] {
+  color: var(--paper);
+}
+.head-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+}
+
+.card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  padding-bottom: 2px;
+  color: var(--paper);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.card-go span {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+.card-go:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.faq-more {
+  margin: 1.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--paper-52);
+  word-break: keep-all;
+}
+.faq-more a {
+  color: var(--paper-72);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.faq-more a:hover {
+  color: var(--paper);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .head-nav {
+    display: none;
+  }
+  .site-head .head-meta .head-cta {
+    display: inline-flex;
+  }
+}
+
 /* ---------------- buttons ---------------- */
 
 .btn {
@@ -911,7 +998,7 @@ img {
   margin: 0.9rem 0 0;
   font-size: 0.72rem;
   line-height: 1.65;
-  color: var(--paper-34);
+  color: var(--paper-52);
   word-break: keep-all;
 }
 
@@ -1013,7 +1100,7 @@ img {
 }
 .cta-alt {
   font-size: 0.72rem;
-  color: var(--paper-34);
+  color: var(--paper-52);
 }
 .cta-alt a,
 .foot-mail {
@@ -1134,7 +1221,7 @@ body.quote-open {
   font-size: 0.68rem;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--paper-34);
+  color: var(--paper-52);
 }
 
 .chips {
@@ -1223,7 +1310,7 @@ body.quote-open {
 }
 .q-input::placeholder,
 .q-textarea::placeholder {
-  color: var(--paper-34);
+  color: var(--paper-52);
 }
 .q-input:focus,
 .q-select:focus,
@@ -1256,7 +1343,7 @@ body.quote-open {
 }
 .q-fine {
   font-size: 0.7rem;
-  color: var(--paper-34);
+  color: var(--paper-52);
 }
 
 .quote-result {

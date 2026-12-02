@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 웹사이트 제작 비용과 성능 기준 (2026) | QARKO</title>
+  <meta name="description" content="국내 3D 웹 시세 250만~1,000만 원 구간, 견적을 가르는 6개 항목, LCP 1.8초·프레임 16.7ms 성능 예산과 폴백 규칙을 표로 정리했습니다.">
+  <link rel="canonical" href="https://qarko.com/insights/3d-web-cost-and-performance/">
+  <meta name="theme-color" content="#07080b">
+  <link rel="icon" type="image/png" href="../../assets/logo-512.png">
+  <link rel="apple-touch-icon" href="../../assets/logo-512.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="QARKO STUDIO">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="3D 웹사이트 제작 비용과 성능 기준 (2026) | QARKO">
+  <meta property="og:description" content="국내 3D 웹 시세 250만~1,000만 원 구간, 견적을 가르는 6개 항목, LCP 1.8초·프레임 16.7ms 성능 예산과 폴백 규칙을 표로 정리했습니다.">
+  <meta property="og:url" content="https://qarko.com/insights/3d-web-cost-and-performance/">
+  <meta property="og:image" content="https://qarko.com/assets/og-insight-3d-cost.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="3D 웹사이트 제작 비용과 성능 기준 2026 — QARKO STUDIO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D 웹사이트 제작 비용과 성능 기준 (2026) | QARKO">
+  <meta name="twitter:description" content="국내 3D 웹 시세 250만~1,000만 원 구간, 견적을 가르는 6개 항목, LCP 1.8초·프레임 16.7ms 성능 예산과 폴백 규칙을 표로 정리했습니다.">
+  <meta name="twitter:image" content="https://qarko.com/assets/og-insight-3d-cost.png">
+
+  <link rel="preload" href="../../shared/fonts/hub/qk-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../shared/fonts/hub/qk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../shared/hub.css">
+  <link rel="stylesheet" href="../../shared/pages.css">
+
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "3D 웹사이트 제작 비용과 성능 기준 (2026)",
+        "description": "국내 3D 웹 시세 구간과 견적을 가르는 항목, 성능 예산과 폴백 규칙을 정리한 제작 기준 문서입니다.",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "inLanguage": "ko-KR",
+        "author": {
+          "@type": "Organization",
+          "name": "QARKO STUDIO",
+          "@id": "https://qarko.com/#studio"
+        },
+        "publisher": {
+          "@id": "https://qarko.com/#studio"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://qarko.com/insights/3d-web-cost-and-performance/"
+        },
+        "image": "https://qarko.com/assets/og-insight-3d-cost.png"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "3D 웹사이트 제작 기간은 얼마나 걸리나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "3D 히어로 1개 씬이 들어간 원페이지는 3~4주, 5~10페이지 규모는 6~8주입니다. 씬이 늘거나 모델을 새로 만들어야 하면 씬당 1~2주가 더 붙습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "100만 원대 견적과 250만 원대 견적은 무엇이 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "100만~200만 원대는 기존 템플릿에 3D 히어로 1개를 얹는 구성이 많고, 250만 원부터는 씬·카메라·스크롤 타임라인을 원페이지 전체에 맞춰 설계합니다. 성능 예산과 폴백, 성능 측정 리포트가 포함되는지도 차이입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "3D를 넣으면 로딩이 느려지지 않나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "예산을 먼저 정하면 느려지지 않습니다. 자바스크립트 180KB(gzip) 이하, LCP 1.8초 이하, 프레임 16.7ms를 기준으로 잡고, 첫 화면에는 정지 이미지를 먼저 보여준 뒤 3D를 얹습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "제작 후 수정과 유지보수는 어떻게 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "제작 중 수정은 15회까지 포함합니다. 납품 후에는 문구·이미지 교체를 건별로 진행하고, 씬을 고치거나 새로 만드는 작업은 별도 견적입니다."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "홈"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "인사이트",
+            "item": "https://qarko.com/insights/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "3D 웹 비용과 성능",
+            "item": "https://qarko.com/insights/3d-web-cost-and-performance/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <a class="mark" href="../../" aria-label="QARKO STUDIO 홈">QARKO<span>STUDIO</span></a>
+    <div class="head-meta">
+      <nav class="head-nav" aria-label="주요 페이지">
+        <a href="../../services/3d-web/">3D 웹</a>
+        <a href="../../services/landing-page/">랜딩페이지</a>
+        <a href="../../pricing/">가격</a>
+        <a href="../../insights/" aria-current="page">인사이트</a>
+        <a href="../../#work">작업</a>
+      </nav>
+      <a class="head-cta" href="#quote-invite" data-quote-open>견적 받기</a>
+      <span class="loc"><span class="dot" aria-hidden="true"></span>Studio · Daejeon</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="article-head">
+      <div class="wrap">
+        <ol class="crumb" aria-label="현재 위치">
+          <li><a href="../../">홈</a></li>
+          <li><a href="../../insights/">인사이트</a></li>
+          <li>3D 웹 비용과 성능</li>
+        </ol>
+        <p class="label">Insight 01 — 3D · Cost · Performance</p>
+        <h1 id="page-title">3D 웹사이트 제작 비용은 무엇으로 정해지나</h1>
+        <p class="page-lead">국내에서 3D 인터랙션이 들어간 웹은 <strong>250만~1,000만 원</strong> 구간에 주로 형성되고, 히어로 1개 씬만 얹는 경우 100만~200만 원대, 원페이지 전체를 3D로 설계하면 250만 원부터 시작합니다. 가격을 가르는 것은 페이지 수가 아니라 씬 수, 모델 준비 상태, 성능 예산, 인터랙션 범위입니다.</p>
+        <p class="byline">
+          <span>QARKO STUDIO</span>
+          <span><time datetime="2026-12-02">2026-12-02</time></span>
+          <span>약 8분</span>
+          <span>3D · 비용 · 성능</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <div class="wrap">
+        <aside class="answer">
+          <p class="label">짧은 답</p>
+          <p>3D 웹의 가격은 <strong>씬 수 × 모델 준비 상태 × 인터랙션 밀도</strong>로 정해집니다. 히어로 1개 씬이면 250만 원 안팎에서 3~4주, 씬이 3개를 넘고 스크롤 타임라인까지 들어가면 500만~1,000만 원, 6~8주가 기준입니다.</p>
+        </aside>
+
+        <div class="prose">
+          <h2>1. 시세 구간: 같은 “3D”라도 네 단계</h2>
+          <p>“3D 웹 제작”으로 검색하면 100만 원부터 1,000만 원까지 견적이 섞여 나옵니다. 금액 차이는 대개 아래 네 단계 중 어디에 속하는지로 설명됩니다. 아래 구간은 2026년 12월에 공개된 국내 제작사·플랫폼 가격대를 정리한 시장 관측값입니다.</p>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>2026년 12월 국내 3D 웹 시세 관측</caption>
+            <thead>
+              <tr><th scope="col">구간</th><th scope="col">무엇을 받는가</th><th scope="col">기간</th><th scope="col">적합한 경우</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">100만~200만 원</th><td>템플릿·기존 페이지에 3D 히어로 1개를 얹음</td><td class="num">2~3주</td><td>브랜드 소개 페이지에 임팩트만 필요할 때</td></tr>
+              <tr><th scope="row">250만~400만 원</th><td class="hl">원페이지 1~2씬, 카메라·스크롤 타임라인 맞춤 설계</td><td class="num">3~4주</td><td>제품 하나를 보여 주는 랜딩</td></tr>
+              <tr><th scope="row">500만~1,000만 원</th><td>다중 씬, 커스텀 셰이더·파티클, 성능 최적화 포함</td><td class="num">6~8주</td><td>브랜드 캠페인·런칭 페이지</td></tr>
+              <tr><th scope="row">1,000만 원 이상</th><td>제품 3D 모델링·실사 촬영, 다국어, CMS 결합</td><td class="num">8주 이상</td><td>제품군 전체를 3D로 보여 줘야 할 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">자사(3D 히어로 1씬 원페이지)는 250만 원부터, 5~10페이지 규모는 6~8주 별도 견적입니다.</p>
+
+        <div class="prose">
+          <h2>2. 견적을 가르는 여섯 항목</h2>
+          <p>같은 250만 원이라도 무엇이 포함됐는지에 따라 실제 작업량은 두 배 이상 차이 납니다. 견적서를 받으면 아래 여섯 줄을 먼저 확인하세요.</p>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>가격을 움직이는 항목</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">무엇을 보는가</th><th scope="col">가격 영향</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">01 씬 수</th><td>히어로 1개인지, 스크롤 구간마다 씬이 바뀌는지</td><td>씬마다 모델링·조명·카메라 작업이 별도</td></tr>
+              <tr><th scope="row">02 모델 준비 상태</th><td>glTF·OBJ 파일이 있는지, CAD만 있는지, 아무것도 없는지</td><td>모델 신규 제작은 별도 견적</td></tr>
+              <tr><th scope="row">03 인터랙션 밀도</th><td>마우스 패럴랙스만인지, 스크롤 타임라인·물리·파티클까지인지</td><td>밀도가 높을수록 프레임 예산 관리 비용 증가</td></tr>
+              <tr><th scope="row">04 페이지 통합</th><td>원페이지인지, 5~10페이지에 3D를 나눠 넣는지</td><td>페이지 수만큼 일정 증가(원페이지 3~4주 → 6~8주)</td></tr>
+              <tr><th scope="row">05 성능 예산</th><td>폴백·저전력 대응·측정 리포트가 포함되는지</td><td>빼면 싸 보이지만 모바일 이탈로 돌아옴</td></tr>
+              <tr><th scope="row">06 일정</th><td>표기 기간보다 짧게 요청하는지</td><td>범위 축소 또는 일정 할증</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h2>3. 성능 예산: 3D가 느려지지 않게 하는 숫자</h2>
+          <p>3D가 비싼 이유의 절반은 “예쁘게”가 아니라 <strong>“느려지지 않게”</strong>입니다. 씬을 만든 뒤 최적화하면 대개 실패합니다. 만들기 전에 예산을 정하고 그 안에 맞춥니다.</p>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>자사 성능 예산</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">LCP</th><td class="num">1.8초 이하</td><td>구글 ‘좋음’ 기준 2.5초보다 엄격하게</td></tr>
+              <tr><th scope="row">INP</th><td class="num">200ms 이하</td><td>구글 Core Web Vitals ‘좋음’ 기준과 동일</td></tr>
+              <tr><th scope="row">CLS</th><td class="num">0.05 이하</td><td>구글 기준 0.1 · 포스터로 자리를 미리 확보</td></tr>
+              <tr><th scope="row">프레임</th><td class="num">16.7ms</td><td>60fps · 화면 밖·탭 비활성 시 렌더 중단</td></tr>
+              <tr><th scope="row">JS 번들</th><td class="num">180KB (gzip)</td><td>3D 라이브러리 포함 · 첫 페인트 뒤 로드</td></tr>
+              <tr><th scope="row">픽셀비율</th><td class="num">상한 2</td><td>고해상도 기기에서 픽셀 수 폭증 방지</td></tr>
+              <tr><th scope="row">외부 요청</th><td class="num">0건</td><td>폰트·라이브러리 로컬 호스팅</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">Core Web Vitals 기준: <a href="https://web.dev/articles/vitals">web.dev/articles/vitals</a>.</p>
+
+        <div class="prose">
+          <h2>4. 비용을 낮추는 네 가지 방법</h2>
+          <ol>
+            <li><strong>첫 화면만 3D로.</strong> 스크롤 뒤 구간은 정적 이미지와 텍스트로 두면 씬 수와 일정이 줄어듭니다.</li>
+            <li><strong>씬을 1개로 제한.</strong> 카메라 이동만으로 3~5단계 이야기를 만들 수 있습니다. 씬을 늘리는 것보다 싸고, 로딩도 가볍습니다.</li>
+            <li><strong>모델을 직접 준비.</strong> glTF 2.0 파일이 있으면 모델링 비용이 빠집니다. CAD 원본만 있으면 변환 작업이 별도로 필요합니다.</li>
+            <li><strong>원페이지로 시작.</strong> 5~10페이지에 3D를 나눠 넣는 구성은 일정이 두 배가 됩니다. 먼저 원페이지로 오픈하고 확장하는 편이 전체 비용이 낮습니다.</li>
+          </ol>
+
+          <h2>5. 견적 문의 전에 준비할 것</h2>
+          <ul>
+            <li>로고·이미지 원본 파일(가능하면 AI·PSD·SVG)</li>
+            <li>제품 3D 모델 또는 실물 사진 3~5장(회전 뷰를 원할 때)</li>
+            <li>참고 사이트 2~3개 — “이 느낌”보다 “이 동작”을 짚어 주면 견적이 정확해집니다</li>
+            <li>예산 구간과 오픈 희망일</li>
+            <li>사이트에서 반드시 보여 줘야 하는 숫자·인증·수상 이력</li>
+          </ul>
+
+          <h2>6. 자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>3D 웹사이트 제작 기간은 얼마나 걸리나요?</summary>
+            <p>3D 히어로 1개 씬이 들어간 원페이지는 3~4주, 5~10페이지 규모는 6~8주입니다. 씬이 늘거나 모델을 새로 만들어야 하면 씬당 1~2주가 더 붙습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>100만 원대 견적과 250만 원대 견적은 무엇이 다른가요?</summary>
+            <p>100만~200만 원대는 기존 템플릿에 3D 히어로 1개를 얹는 구성이 많고, 250만 원부터는 씬·카메라·스크롤 타임라인을 원페이지 전체에 맞춰 설계합니다. 성능 예산과 폴백, 성능 측정 리포트가 포함되는지도 차이입니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>3D를 넣으면 로딩이 느려지지 않나요?</summary>
+            <p>예산을 먼저 정하면 느려지지 않습니다. 자바스크립트 180KB(gzip) 이하, LCP 1.8초 이하, 프레임 16.7ms를 기준으로 잡고, 첫 화면에는 정지 이미지를 먼저 보여준 뒤 3D를 얹습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>제작 후 수정과 유지보수는 어떻게 하나요?</summary>
+            <p>제작 중 수정은 15회까지 포함합니다. 납품 후에는 문구·이미지 교체를 건별로 진행하고, 씬을 고치거나 새로 만드는 작업은 별도 견적입니다.</p>
+          </details>
+        </div>
+
+        <div class="src-block">
+          <b>출처</b>
+          <ul class="src-list">
+              <li>Google, Core Web Vitals 기준 — <a href="https://web.dev/articles/vitals">web.dev/articles/vitals</a></li>
+              <li>Three.js 문서 — <a href="https://threejs.org/docs/">threejs.org/docs</a></li>
+              <li>GSAP 라이선스(2025년 4월 무료화) — <a href="https://gsap.com/pricing/">gsap.com/pricing</a></li>
+              <li>Google 구조화 데이터 소개 — <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">developers.google.com/search</a></li>
+          </ul>
+        </div>
+
+        <div class="prose prose--top">
+          <p>이 기준으로 제작한 예시는 <a href="../../services/3d-web/">3D 인터랙티브 웹</a> 페이지와 <a href="../../pricing/">가격 안내</a>에서 확인할 수 있습니다. 다음 글은 <a href="../high-converting-landing-page-structure/">전환되는 랜딩페이지 구조</a>입니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-band" id="quote-invite" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <div class="cta-copy">
+          <p class="label">Next</p>
+          <h2 id="cta-title">이 글의 기준으로 견적 보기</h2>
+          <p>프로젝트 종류·예산·일정·연락처 네 가지만 고르면 예상 금액과 기간이 나옵니다. 범위를 확인한 뒤 항목별 견적서를 보내드립니다.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:jsy41543665@gmail.com?subject=%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98" data-quote-open>30초 견적 받기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+          <span class="cta-alt">가격 <a href="../../pricing/">가격 안내 보기</a></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="mark">QARKO<span>STUDIO</span></span>
+        <p>Three.js·WebGL2 실시간 3D와 GSAP 스크롤 인터랙션으로 기획·디자인·개발을 한 흐름으로 진행하는 웹 제작 스튜디오입니다.</p>
+        <p><a href="mailto:jsy41543665@gmail.com">jsy41543665@gmail.com</a></p>
+      </div>
+      <div class="foot-col">
+        <h2>서비스</h2>
+        <ul>
+          <li><a href="../../services/3d-web/">3D 인터랙티브 웹</a></li>
+          <li><a href="../../services/landing-page/">랜딩페이지 제작</a></li>
+          <li><a href="../../pricing/">가격과 범위</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>읽을거리</h2>
+        <ul>
+          <li><a href="../../insights/">인사이트 전체</a></li>
+          <li><a href="../../insights/3d-web-cost-and-performance/">3D 웹 비용과 성능</a></li>
+          <li><a href="../../insights/high-converting-landing-page-structure/">랜딩페이지 구조</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>작업</h2>
+        <ul>
+          <li><a href="../../agency-landing/">에이전시 랜딩 데모</a></li>
+          <li><a href="../../saas-showcase/">CALM AI 쇼케이스</a></li>
+          <li><a href="../../llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-legal">
+      <span>© 2026 QARKO STUDIO. All rights reserved.</span>
+      <span>대전 대면 상담 · 서울·전국 원격</span>
+      <span>연락처는 견적 회신에만 사용합니다</span>
+    </div>
+  </footer>
+
+  <dialog id="quote" class="quote-modal" aria-labelledby="quote-title">
+    <div class="quote-shell">
+      <div class="quote-head">
+        <div>
+          <p class="label">30초 견적</p>
+          <h2 class="quote-title" id="quote-title">30초면 충분합니다. 견적은 1영업일 안에.</h2>
+          <p class="quote-sub">네 가지만 고르면 예상 금액과 기간을 바로 보여드립니다. 예산은 정확하지 않아도 됩니다.</p>
+        </div>
+        <button class="quote-x" type="button" data-quote-close aria-label="견적 창 닫기">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>
+        </button>
+      </div>
+
+      <form class="quote-form" id="quote-form" novalidate>
+        <fieldset class="q-group">
+          <legend class="q-legend">프로젝트 종류</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="project" value="3d" required><span>3D 인터랙티브 웹</span></label>
+            <label class="chip"><input type="radio" name="project" value="landing"><span>랜딩페이지</span></label>
+            <label class="chip"><input type="radio" name="project" value="corporate"><span>기업·브랜드 사이트</span></label>
+            <label class="chip"><input type="radio" name="project" value="renewal"><span>리뉴얼</span></label>
+          </div>
+          <p class="q-error" id="err-project" data-error-for="project">프로젝트 종류를 선택해 주세요.</p>
+        </fieldset>
+
+        <fieldset class="q-group">
+          <legend class="q-legend">예산 구간 <span class="hint">정확하지 않아도 됩니다</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="budget" value="b1" required><span>100만 이하</span></label>
+            <label class="chip"><input type="radio" name="budget" value="b2"><span>100~300만</span></label>
+            <label class="chip"><input type="radio" name="budget" value="b3"><span>300~1,000만</span></label>
+            <label class="chip"><input type="radio" name="budget" value="b4"><span>1,000만 이상</span></label>
+          </div>
+          <p class="q-error" id="err-budget" data-error-for="budget">예산 구간을 선택해 주세요.</p>
+        </fieldset>
+
+        <div class="q-group q-row">
+          <div class="q-col">
+            <label class="q-legend" for="q-timeline">희망 일정</label>
+            <select class="q-select" id="q-timeline" name="timeline">
+              <option value="">선택해 주세요</option>
+              <option value="t1">2주 내</option>
+              <option value="t2">1개월 내</option>
+              <option value="t3">2개월 내</option>
+              <option value="t4">미정 · 상담 후 결정</option>
+            </select>
+            <p class="q-error" id="err-timeline" data-error-for="timeline">희망 일정을 선택해 주세요.</p>
+          </div>
+          <div class="q-col">
+            <label class="q-legend" for="q-contact">연락처 <span class="hint">이메일 또는 카카오톡 ID</span></label>
+            <input class="q-input" id="q-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="hello@example.com">
+            <p class="q-error" id="err-contact" data-error-for="contact">회신받을 이메일이나 카카오톡 ID를 적어 주세요.</p>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-legend" for="q-note">하고 싶은 말 <span class="hint">선택</span></label>
+          <textarea class="q-textarea" id="q-note" name="note" rows="3" placeholder="참고 사이트, 필요한 기능, 일정 등을 편하게 적어 주세요."></textarea>
+        </div>
+
+        <div class="q-actions">
+          <button class="btn btn-primary" type="submit">예상 견적 확인<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </button>
+          <span class="q-fine">연락처는 견적 회신에만 사용합니다.</span>
+        </div>
+      </form>
+
+      <div class="quote-result" aria-live="polite">
+        <p class="label">예상 견적</p>
+        <p class="result-amount" id="result-amount" tabindex="-1">250만~300만 원<small>선택하신 조건 기준 예상 금액입니다. 1영업일 내 회신.</small></p>
+        <div class="result-rows" id="result-rows"></div>
+        <p class="result-note" id="result-note"></p>
+        <div class="result-actions">
+          <a class="btn btn-primary" id="result-mail" href="mailto:jsy41543665@gmail.com">메일로 보내기</a>
+          <button class="btn" id="result-copy" type="button">내용 복사</button>
+        </div>
+        <p class="result-status" id="result-status" role="status"></p>
+        <p class="result-note">정적 사이트라 자동 접수는 되지 않습니다. 위 버튼으로 보내 주시면 접수됩니다. 메일 앱이 없다면 ‘내용 복사’ 후 문자나 카카오톡으로 보내 주세요.</p>
+        <button class="result-back" id="result-back" type="button">입력 수정하기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="grain" aria-hidden="true"></div>
+  <script src="../../shared/quote.js" defer></script>
+  <script src="../../shared/pages.js" defer></script>
+</body>
+</html>
