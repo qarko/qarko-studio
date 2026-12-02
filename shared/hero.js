@@ -165,7 +165,7 @@ async function boot() {
         base.z = 5.6;
         base.lookX = 0;
         base.lookY = 0.55;
-        base.groupY = 1.19;
+        base.groupY = 1.26;
         base.scale = 0.37 * Math.min(1.25, Math.max(1, w / 390));
         gx = 0.05;
       } else if (aspect < 1.35) {
@@ -243,6 +243,7 @@ async function boot() {
     });
 
     /* ---------- loop ---------- */
+    const frozen = new URLSearchParams(window.location.search).has("poster");
     let running = false;
     let raf = 0;
     let last = 0;
@@ -253,7 +254,7 @@ async function boot() {
       raf = window.requestAnimationFrame(draw);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      t += dt;
+      if (!frozen) t += dt;
 
       pointer.x += (pointer.tx - pointer.x) * 0.04;
       pointer.y += (pointer.ty - pointer.y) * 0.04;
