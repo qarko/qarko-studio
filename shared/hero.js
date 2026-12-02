@@ -5,6 +5,7 @@
 
 const root = document.documentElement;
 const hero = document.querySelector(".hero");
+const stage = document.querySelector(".hero-stage");
 const canvas = document.getElementById("hero-gl");
 
 const FALLBACK = "no-gl";
@@ -13,6 +14,7 @@ const LIVE = "hero-live";
 function fallback() {
   root.classList.add(FALLBACK);
   root.classList.remove(LIVE);
+  stage?.classList.remove("poster-off");
 }
 
 function webgl2() {
@@ -298,6 +300,10 @@ async function boot() {
         root.classList.remove(FALLBACK);
         renderer.render(scene, camera);
         sync();
+        /* the still has done its job; drop it so no faded copy can linger */
+        window.setTimeout(() => {
+          if (root.classList.contains(LIVE)) stage?.classList.add("poster-off");
+        }, 1200);
       });
     });
 
