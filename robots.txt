@@ -1,0 +1,27 @@
+# QARKO STUDIO
+User-agent: *
+Allow: /
+
+# AI 검색·에이전트 유입을 막지 않습니다 (인용되어야 유입이 생깁니다)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://qarko.com/sitemap.xml
