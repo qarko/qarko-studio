@@ -447,9 +447,14 @@ img {
 
 .work-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.8rem, 1.6vw, 1.4rem);
   align-items: start;
+}
+@media (max-width: 1180px) and (min-width: 901px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .work-card {
   position: relative;
@@ -460,7 +465,7 @@ img {
   transition: border-color 0.5s ease, background 0.5s ease;
 }
 .work-card:nth-child(2) {
-  margin-top: clamp(0rem, 5vw, 4.5rem);
+  margin-top: clamp(0rem, 3vw, 2.6rem);
 }
 .work-card:hover,
 .work-card:focus-within {
@@ -873,6 +878,18 @@ img {
   color: var(--ink);
 }
 
+.btn-kakao {
+  border-color: #fee500;
+  background: #fee500;
+  color: #191600;
+  font-weight: 700;
+}
+.btn-kakao:hover {
+  border-color: #ffec4d;
+  background: #ffec4d;
+  color: #191600;
+}
+
 .head-cta {
   display: inline-flex;
   align-items: center;
@@ -1099,6 +1116,10 @@ img {
   padding: 1rem 1.5rem;
 }
 .cta-alt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
   font-size: 0.72rem;
   color: var(--paper-52);
 }
@@ -1111,6 +1132,19 @@ img {
 .cta-alt a:hover,
 .foot-mail:hover {
   color: var(--paper);
+  border-bottom-color: var(--accent);
+}
+
+.foot-contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+}
+.foot-contact a + a {
+  color: var(--accent);
+  border-bottom-color: transparent;
+}
+.foot-contact a + a:hover {
   border-bottom-color: var(--accent);
 }
 
