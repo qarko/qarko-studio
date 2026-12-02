@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전환되는 랜딩페이지 구조 (2026) | QARKO STUDIO</title>
+  <meta name="description" content="첫 화면 3초 규칙, 7단 섹션 순서, GSAP 스크롤 연출 규칙, GA4 이벤트 4개까지. 문의가 나오는 랜딩페이지의 순서를 표로 정리했습니다.">
+  <link rel="canonical" href="https://qarko.com/insights/high-converting-landing-page-structure/">
+  <meta name="theme-color" content="#07080b">
+  <link rel="icon" type="image/png" href="../../assets/logo-512.png">
+  <link rel="apple-touch-icon" href="../../assets/logo-512.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="QARKO STUDIO">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="전환되는 랜딩페이지 구조 (2026) | QARKO STUDIO">
+  <meta property="og:description" content="첫 화면 3초 규칙, 7단 섹션 순서, GSAP 스크롤 연출 규칙, GA4 이벤트 4개까지. 문의가 나오는 랜딩페이지의 순서를 표로 정리했습니다.">
+  <meta property="og:url" content="https://qarko.com/insights/high-converting-landing-page-structure/">
+  <meta property="og:image" content="https://qarko.com/assets/og-insight-landing-structure.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="전환되는 랜딩페이지 구조 2026 — QARKO STUDIO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="전환되는 랜딩페이지 구조 (2026) | QARKO STUDIO">
+  <meta name="twitter:description" content="첫 화면 3초 규칙, 7단 섹션 순서, GSAP 스크롤 연출 규칙, GA4 이벤트 4개까지. 문의가 나오는 랜딩페이지의 순서를 표로 정리했습니다.">
+  <meta name="twitter:image" content="https://qarko.com/assets/og-insight-landing-structure.png">
+
+  <link rel="preload" href="../../shared/fonts/hub/qk-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../shared/fonts/hub/qk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../shared/hub.css">
+  <link rel="stylesheet" href="../../shared/pages.css">
+
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "전환되는 랜딩페이지 구조 (2026)",
+        "description": "첫 화면 3초 규칙부터 7단 섹션 순서, 스크롤 연출 규칙, GA4 측정까지 정리한 랜딩페이지 제작 기준입니다.",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "inLanguage": "ko-KR",
+        "author": {
+          "@type": "Organization",
+          "name": "QARKO STUDIO",
+          "@id": "https://qarko.com/#studio"
+        },
+        "publisher": {
+          "@id": "https://qarko.com/#studio"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://qarko.com/insights/high-converting-landing-page-structure/"
+        },
+        "image": "https://qarko.com/assets/og-insight-landing-structure.png"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "랜딩페이지는 몇 화면이 적당한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "원페이지 기준 7~9개 섹션이 표준입니다. 히어로, 문제, 해결, 증거, 가격·범위, FAQ, 최종 CTA가 기본이고, 제품 화면이 많으면 8~9개까지 늘립니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전환율은 어디까지 기대할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "업종과 유입 질에 따라 달라서 한 숫자로 약속할 수 없습니다. 대신 방문→폼 시작 12%, 폼 시작→제출 45%, 방문→문의 1.5%를 내부 목표로 두고 GA4로 측정합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "스크롤 애니메이션은 꼭 필요한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "필수는 아니지만, 같은 내용이라면 순서를 보여주는 연출이 이해를 돕습니다. 다만 모션은 200~400ms로 짧게, transform과 opacity만 써서 스크롤을 막지 않아야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "노코드 빌더로 만든 사이트와 무엇이 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "노코드는 셋업 20만~80만 원에 월 2만~8만 원이 들고, 외주는 150만~400만 원 구간입니다. 차이는 속도·검색 마크업·연출의 자유도이고, 1주 안에 광고를 켜야 하면 노코드가 빠릅니다."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "홈"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "인사이트",
+            "item": "https://qarko.com/insights/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "랜딩페이지 구조",
+            "item": "https://qarko.com/insights/high-converting-landing-page-structure/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <a class="mark" href="../../" aria-label="QARKO STUDIO 홈">QARKO<span>STUDIO</span></a>
+    <div class="head-meta">
+      <nav class="head-nav" aria-label="주요 페이지">
+        <a href="../../services/3d-web/">3D 웹</a>
+        <a href="../../services/landing-page/">랜딩페이지</a>
+        <a href="../../pricing/">가격</a>
+        <a href="../../insights/" aria-current="page">인사이트</a>
+        <a href="../../#work">작업</a>
+      </nav>
+      <a class="head-cta" href="#quote-invite" data-quote-open>견적 받기</a>
+      <span class="loc"><span class="dot" aria-hidden="true"></span>Studio · Daejeon</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="article-head">
+      <div class="wrap">
+        <ol class="crumb" aria-label="현재 위치">
+          <li><a href="../../">홈</a></li>
+          <li><a href="../../insights/">인사이트</a></li>
+          <li>랜딩페이지 구조</li>
+        </ol>
+        <p class="label">Insight 02 — Landing · Conversion · GSAP</p>
+        <h1 id="page-title">문의가 나오는 랜딩페이지는 섹션 순서가 다릅니다</h1>
+        <p class="page-lead">랜딩페이지 전환은 디자인보다 <strong>순서</strong>에서 갈립니다. 첫 화면에서 대상과 결과를 말하고, 3~5번째 섹션에서 근거를 쌓고, 가격과 FAQ로 망설임을 지운 뒤 마지막에 한 번 더 요청하는 7단 구조가 기본입니다. 이 글은 QARKO STUDIO가 실제 제작에 쓰는 순서와 측정 방법을 그대로 정리한 것입니다.</p>
+        <p class="byline">
+          <span>QARKO STUDIO</span>
+          <span><time datetime="2026-12-02">2026-12-02</time></span>
+          <span>약 7분</span>
+          <span>랜딩페이지 · 전환 · GSAP</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <div class="wrap">
+        <aside class="answer">
+          <p class="label">짧은 답</p>
+          <p>원페이지 랜딩은 <strong>히어로 → 문제 → 해결 → 증거 → 가격·범위 → FAQ → 최종 CTA</strong> 일곱 섹션이면 충분합니다. 각 섹션은 한 가지 질문에만 답하고, CTA는 화면마다 하나만 둡니다.</p>
+        </aside>
+
+        <div class="prose">
+          <h2>1. 일곱 섹션, 일곱 개의 질문</h2>
+          <p>방문자는 스크롤하면서 머릿속으로 질문을 던집니다. 섹션은 그 질문에 순서대로 답하는 장치입니다. 아래 표의 네 번째 열은 실제로 가장 자주 나오는 실수입니다.</p>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>원페이지 7단 구성과 역할</caption>
+            <thead>
+              <tr><th scope="col">순서</th><th scope="col">섹션</th><th scope="col">대답하는 질문</th><th scope="col">흔한 실수</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>히어로</td><td>“이게 나를 위한 건가?”</td><td>회사 연혁·비전 문장으로 시작</td></tr>
+              <tr><th scope="row">2</th><td>문제</td><td>“내 상황을 알고 있나?”</td><td>제품 기능부터 나열</td></tr>
+              <tr><th scope="row">3</th><td>해결</td><td>“어떻게 해결하나?”</td><td>스크린샷 없이 형용사로만 설명</td></tr>
+              <tr><th scope="row">4</th><td>증거</td><td>“믿을 수 있나?”</td><td>검증 불가능한 “최고·1위”</td></tr>
+              <tr><th scope="row">5</th><td>가격·범위</td><td>“얼마인가?”</td><td>가격을 숨기고 문의만 유도</td></tr>
+              <tr><th scope="row">6</th><td>FAQ</td><td>“내 경우엔 어떻게 되나?”</td><td>영업 문구를 반복</td></tr>
+              <tr><th scope="row">7</th><td>최종 CTA</td><td>“지금 무엇을 하면 되나?”</td><td>버튼 3개를 나란히 배치</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h2>2. 첫 화면 3초: 형용사를 숫자로 바꾸기</h2>
+          <p>히어로는 “무엇을 하는 회사인지”를 설명하는 곳이 아니라, “방문자가 무엇을 얻는지”를 말하는 곳입니다. 아래처럼 바꾸면 같은 서비스도 읽히는 속도가 달라집니다.</p>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>문장 비교</caption>
+            <thead>
+              <tr><th scope="col">흔한 문장</th><th scope="col">바꾼 문장</th><th scope="col">왜</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>혁신적인 솔루션으로 미래를 엽니다</td><td class="hl">B2B 견적 요청을 3일에서 3시간으로</td><td>대상과 결과가 숫자로 보임</td></tr>
+              <tr><td>최고의 디자인 팀이 함께합니다</td><td class="hl">기획·디자인·개발을 한 팀이 4주에</td><td>무엇을 언제 받는지 명확</td></tr>
+              <tr><td>고객 만족을 최우선으로 합니다</td><td class="hl">수정 15회 포함, 추가금 없음</td><td>조건이 계약 문장으로 제시됨</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">검증할 수 없는 최상급 표현은 광고 심의·플랫폼 정책에서도 문제가 됩니다. 자사 사이트에서도 쓰지 않습니다.</p>
+
+        <div class="prose">
+          <h2>3. 스크롤 연출: 가로채지 말고 안내하기</h2>
+          <p>GSAP ScrollTrigger와 Lenis는 스크롤 위치에 따라 장면을 바꾸는 도구입니다. 잘 쓰면 같은 내용이 순서대로 읽히고, 잘못 쓰면 스크롤이 멈춰 이탈이 생깁니다.</p>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>연출 규칙</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">규칙</th><th scope="col">이유</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">밀도</th><td>1스크롤 구간 = 1메시지</td><td>두 문장이 동시에 움직이면 읽기가 끊김</td></tr>
+              <tr><th scope="row">길이</th><td>200~400ms, 이징 1종</td><td>짧을수록 조작감이 남음</td></tr>
+              <tr><th scope="row">속성</th><td><code>transform</code>·<code>opacity</code>만</td><td>레이아웃 재계산을 피해 프레임 유지</td></tr>
+              <tr><th scope="row">모바일</th><td>Lenis 미사용, 고정 효과 금지</td><td>관성 스크롤과 충돌해 멈춘 것처럼 보임</td></tr>
+              <tr><th scope="row">접근성</th><td><code>prefers-reduced-motion</code>에서 연출 제거</td><td>동작에 민감한 사용자에게 같은 내용 보장</td></tr>
+              <tr><th scope="row">라이선스</th><td>GSAP 무료(2025년 4월~)</td><td>상업적 사용 포함 전 기능 무료</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h2>4. 폼은 네 칸, 제출 뒤에는 숫자</h2>
+          <p>필드가 늘어날수록 제출은 줄어듭니다. 첫 화면에는 프로젝트 종류·예산 구간·희망 일정·연락처 네 개만 두고, 참고 사이트나 상세 요청은 접어 둡니다. 제출 직후 “감사합니다” 대신 <strong>예상 금액과 기간</strong>을 보여 주면, 방문자는 다음 행동을 스스로 결정합니다.</p>
+          <p>정적 사이트에서는 자동 접수가 어렵기 때문에, 입력 내용을 메일로 보내거나 복사해 카카오톡으로 보낼 수 있게 만드는 것이 실제 전환을 지킵니다. 폼 하나에만 의존하면 브라우저·메일 설정 문제로 문의가 사라집니다.</p>
+
+          <h2>5. 무엇을 재는가: 이벤트 네 개</h2>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>GA4 이벤트와 목표</caption>
+            <thead>
+              <tr><th scope="col">이벤트</th><th scope="col">시점</th><th scope="col">목표</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>quote_start</code></th><td>견적 폼을 처음 연 순간</td><td class="num">방문의 12%</td></tr>
+              <tr><th scope="row"><code>quote_submit</code></th><td>예상 견적이 표시된 순간</td><td class="num">시작의 45%</td></tr>
+              <tr><th scope="row"><code>cta_click</code></th><td>본문 CTA 클릭</td><td>위치별 비교</td></tr>
+              <tr><th scope="row"><code>demo_play</code></th><td>데모·영상 재생</td><td>관심도 확인</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">방문 → 문의 전체 목표는 1.5%입니다. 이벤트를 더 넣으면 아무도 보지 않으므로 네 개로 고정합니다.</p>
+
+        <div class="prose">
+          <h2>6. 외주와 노코드, 어디서 갈리나</h2>
+          <p>“랜딩페이지 하나”의 가격은 0원부터 500만 원까지 벌어집니다. 아래 값은 2026년 12월 국내 시장에서 공개된 가격대를 정리한 것이고, 마지막 줄이 자사 기준입니다.</p>
+        </div>
+
+        <div class="tblwrap" tabindex="0">
+          <table class="tbl">
+            <caption>제작 방식 비교</caption>
+            <thead>
+              <tr><th scope="col">방식</th><th scope="col">비용</th><th scope="col">기간</th><th scope="col">적합한 경우</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">노코드 빌더</th><td>셋업 20만~80만 원 + 월 2만~8만 원</td><td class="num">3~7일</td><td>광고를 1주 안에 켜야 할 때</td></tr>
+              <tr><th scope="row">외주(제작사)</th><td>150만~400만 원</td><td class="num">2~4주</td><td>IR·브랜드 신뢰·성능이 목적일 때</td></tr>
+              <tr><th scope="row" class="hl">QARKO STANDARD</th><td class="hl">299,000원</td><td class="num">7일</td><td>10페이지 이내, 관리자·다국어 불필요</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h2>7. 자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>랜딩페이지는 몇 화면이 적당한가요?</summary>
+            <p>원페이지 기준 7~9개 섹션이 표준입니다. 히어로, 문제, 해결, 증거, 가격·범위, FAQ, 최종 CTA가 기본이고, 제품 화면이 많으면 8~9개까지 늘립니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>전환율은 어디까지 기대할 수 있나요?</summary>
+            <p>업종과 유입 질에 따라 달라서 한 숫자로 약속할 수 없습니다. 대신 방문→폼 시작 12%, 폼 시작→제출 45%, 방문→문의 1.5%를 내부 목표로 두고 GA4로 측정합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>스크롤 애니메이션은 꼭 필요한가요?</summary>
+            <p>필수는 아니지만, 같은 내용이라면 순서를 보여주는 연출이 이해를 돕습니다. 다만 모션은 200~400ms로 짧게, transform과 opacity만 써서 스크롤을 막지 않아야 합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>노코드 빌더로 만든 사이트와 무엇이 다른가요?</summary>
+            <p>노코드는 셋업 20만~80만 원에 월 2만~8만 원이 들고, 외주는 150만~400만 원 구간입니다. 차이는 속도·검색 마크업·연출의 자유도이고, 1주 안에 광고를 켜야 하면 노코드가 빠릅니다.</p>
+          </details>
+        </div>
+
+        <div class="src-block">
+          <b>출처</b>
+          <ul class="src-list">
+              <li>GSAP 라이선스(2025년 4월 무료화) — <a href="https://gsap.com/pricing/">gsap.com/pricing</a></li>
+              <li>Core Web Vitals 기준 — <a href="https://web.dev/articles/vitals">web.dev/articles/vitals</a></li>
+              <li>Google Analytics 4 이벤트 측정 — <a href="https://developers.google.com/analytics/devguides/collection/ga4/events">developers.google.com/analytics</a></li>
+          </ul>
+        </div>
+
+        <div class="prose prose--top">
+          <p>이 구조로 제작한 예시는 <a href="../../services/landing-page/">랜딩페이지 제작</a> 페이지와 <a href="../../saas-showcase/">CALM AI 쇼케이스</a>에서 볼 수 있습니다. 3D를 얹을 때의 비용 기준은 <a href="../3d-web-cost-and-performance/">3D 웹 비용과 성능</a> 글에 정리했습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-band" id="quote-invite" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <div class="cta-copy">
+          <p class="label">Next</p>
+          <h2 id="cta-title">이 순서로 견적을 확인하세요</h2>
+          <p>프로젝트 종류·예산·일정·연락처 네 가지만 고르면 예상 금액과 기간이 나옵니다. 1영업일 내 회신합니다.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:jsy41543665@gmail.com?subject=%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98" data-quote-open>30초 견적 받기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+          <span class="cta-alt">가격 <a href="../../pricing/">가격 안내 보기</a></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="mark">QARKO<span>STUDIO</span></span>
+        <p>Three.js·WebGL2 실시간 3D와 GSAP 스크롤 인터랙션으로 기획·디자인·개발을 한 흐름으로 진행하는 웹 제작 스튜디오입니다.</p>
+        <p><a href="mailto:jsy41543665@gmail.com">jsy41543665@gmail.com</a></p>
+      </div>
+      <div class="foot-col">
+        <h2>서비스</h2>
+        <ul>
+          <li><a href="../../services/3d-web/">3D 인터랙티브 웹</a></li>
+          <li><a href="../../services/landing-page/">랜딩페이지 제작</a></li>
+          <li><a href="../../pricing/">가격과 범위</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>읽을거리</h2>
+        <ul>
+          <li><a href="../../insights/">인사이트 전체</a></li>
+          <li><a href="../../insights/3d-web-cost-and-performance/">3D 웹 비용과 성능</a></li>
+          <li><a href="../../insights/high-converting-landing-page-structure/">랜딩페이지 구조</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>작업</h2>
+        <ul>
+          <li><a href="../../agency-landing/">에이전시 랜딩 데모</a></li>
+          <li><a href="../../saas-showcase/">CALM AI 쇼케이스</a></li>
+          <li><a href="../../llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-legal">
+      <span>© 2026 QARKO STUDIO. All rights reserved.</span>
+      <span>대전 대면 상담 · 서울·전국 원격</span>
+      <span>연락처는 견적 회신에만 사용합니다</span>
+    </div>
+  </footer>
+
+  <dialog id="quote" class="quote-modal" aria-labelledby="quote-title">
+    <div class="quote-shell">
+      <div class="quote-head">
+        <div>
+          <p class="label">30초 견적</p>
+          <h2 class="quote-title" id="quote-title">30초면 충분합니다. 견적은 1영업일 안에.</h2>
+          <p class="quote-sub">네 가지만 고르면 예상 금액과 기간을 바로 보여드립니다. 예산은 정확하지 않아도 됩니다.</p>
+        </div>
+        <button class="quote-x" type="button" data-quote-close aria-label="견적 창 닫기">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>
+        </button>
+      </div>
+
+      <form class="quote-form" id="quote-form" novalidate>
+        <fieldset class="q-group">
+          <legend class="q-legend">프로젝트 종류</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="project" value="3d" required><span>3D 인터랙티브 웹</span></label>
+            <label class="chip"><input type="radio" name="project" value="landing"><span>랜딩페이지</span></label>
+            <label class="chip"><input type="radio" name="project" value="corporate"><span>기업·브랜드 사이트</span></label>
+            <label class="chip"><input type="radio" name="project" value="renewal"><span>리뉴얼</span></label>
+          </div>
+          <p class="q-error" id="err-project" data-error-for="project">프로젝트 종류를 선택해 주세요.</p>
+        </fieldset>
+
+        <fieldset class="q-group">
+          <legend class="q-legend">예산 구간 <span class="hint">정확하지 않아도 됩니다</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="budget" value="b1" required><span>100만 이하</span></label>
+            <label class="chip"><input type="radio" name="budget" value="b2"><span>100~300만</span></label>
+            <label class="chip"><input type="radio" name="budget" value="b3"><span>300~1,000만</span></label>
+            <label class="chip"><input type="radio" name="budget" value="b4"><span>1,000만 이상</span></label>
+          </div>
+          <p class="q-error" id="err-budget" data-error-for="budget">예산 구간을 선택해 주세요.</p>
+        </fieldset>
+
+        <div class="q-group q-row">
+          <div class="q-col">
+            <label class="q-legend" for="q-timeline">희망 일정</label>
+            <select class="q-select" id="q-timeline" name="timeline">
+              <option value="">선택해 주세요</option>
+              <option value="t1">2주 내</option>
+              <option value="t2">1개월 내</option>
+              <option value="t3">2개월 내</option>
+              <option value="t4">미정 · 상담 후 결정</option>
+            </select>
+            <p class="q-error" id="err-timeline" data-error-for="timeline">희망 일정을 선택해 주세요.</p>
+          </div>
+          <div class="q-col">
+            <label class="q-legend" for="q-contact">연락처 <span class="hint">이메일 또는 카카오톡 ID</span></label>
+            <input class="q-input" id="q-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="hello@example.com">
+            <p class="q-error" id="err-contact" data-error-for="contact">회신받을 이메일이나 카카오톡 ID를 적어 주세요.</p>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-legend" for="q-note">하고 싶은 말 <span class="hint">선택</span></label>
+          <textarea class="q-textarea" id="q-note" name="note" rows="3" placeholder="참고 사이트, 필요한 기능, 일정 등을 편하게 적어 주세요."></textarea>
+        </div>
+
+        <div class="q-actions">
+          <button class="btn btn-primary" type="submit">예상 견적 확인<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </button>
+          <span class="q-fine">연락처는 견적 회신에만 사용합니다.</span>
+        </div>
+      </form>
+
+      <div class="quote-result" aria-live="polite">
+        <p class="label">예상 견적</p>
+        <p class="result-amount" id="result-amount" tabindex="-1">250만~300만 원<small>선택하신 조건 기준 예상 금액입니다. 1영업일 내 회신.</small></p>
+        <div class="result-rows" id="result-rows"></div>
+        <p class="result-note" id="result-note"></p>
+        <div class="result-actions">
+          <a class="btn btn-primary" id="result-mail" href="mailto:jsy41543665@gmail.com">메일로 보내기</a>
+          <button class="btn" id="result-copy" type="button">내용 복사</button>
+        </div>
+        <p class="result-status" id="result-status" role="status"></p>
+        <p class="result-note">정적 사이트라 자동 접수는 되지 않습니다. 위 버튼으로 보내 주시면 접수됩니다. 메일 앱이 없다면 ‘내용 복사’ 후 문자나 카카오톡으로 보내 주세요.</p>
+        <button class="result-back" id="result-back" type="button">입력 수정하기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="grain" aria-hidden="true"></div>
+  <script src="../../shared/quote.js" defer></script>
+  <script src="../../shared/pages.js" defer></script>
+</body>
+</html>
