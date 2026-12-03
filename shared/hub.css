@@ -949,6 +949,7 @@ img {
 .hero-cta-hint {
   max-width: 46ch;
   margin: 0.9rem 0 0;
+  text-wrap: balance;
   font-size: 0.74rem;
   line-height: 1.7;
   color: var(--paper-52);
@@ -1173,6 +1174,7 @@ img {
 .cta-copy .cta-hint {
   max-width: 52ch;
   margin: 0.9rem 0 0;
+  text-wrap: balance;
   font-size: 0.74rem;
   line-height: 1.7;
   color: var(--paper-52);
@@ -1181,6 +1183,7 @@ img {
 .cta-actions--stack .cta-hint {
   max-width: 44ch;
   margin: 0;
+  text-wrap: balance;
   font-size: 0.74rem;
   line-height: 1.7;
   text-align: right;
