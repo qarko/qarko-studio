@@ -1,10 +1,72 @@
 /* QARKO STUDIO — 30-second quote dialog
  * Static hosting: no lead leaves the browser until the visitor presses
- * "메일로 보내기" (mailto) or copies the summary. The estimate is computed here
- * from the published package prices, not stored anywhere. */
+ * "견적 내용 복사 후 카톡으로 보내기" or "메일로 보내기" (mailto).
+ * The estimate is computed here from the published package prices, never
+ * stored. Two moments are counted separately so the funnel stays readable:
+ * quote_submit when the estimate appears, contact_click when the visitor
+ * actually opens the Kakao channel or the mail app. */
 
 (function () {
   "use strict";
+
+  /* ---- clipboard + Kakao shortcut --------------------------------------
+     Shared by the first-screen CTA and the dialog result. The copy runs inside
+     the tap itself, so the Kakao link can still open in the same gesture. */
+
+  function copyFallback(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copySummary(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return copyFallback(text); }
+      );
+    }
+    return Promise.resolve(copyFallback(text));
+  }
+
+  var KAKAO_TEMPLATE = [
+    "[QARKO STUDIO 상담 문의]",
+    "- 기존 URL: ",
+    "- 희망 납기: ",
+    "- 만들고 싶은 것: "
+  ].join("\n");
+
+  var KAKAO_HINT_DEFAULT = "누르면 보낼 내용이 복사되고 카카오톡이 열립니다. 기존 URL과 희망 납기만 붙여넣어 보내 주세요.";
+
+  /* Direct Kakao CTA: copy a three-line request, then let the link open the
+     channel. href stays in the markup, so a blocked popup still lands there. */
+  var shortcuts = document.querySelectorAll("[data-kakao-send]");
+  Array.prototype.forEach.call(shortcuts, function (link) {
+    var hintId = link.getAttribute("data-kakao-hint");
+    var hint = hintId ? document.getElementById(hintId) : null;
+    link.addEventListener("click", function () {
+      copySummary(KAKAO_TEMPLATE).then(function (ok) {
+        if (!hint) return;
+        hint.textContent = ok
+          ? "보낼 내용을 복사했습니다. 카카오톡 대화창에 붙여넣고 기존 URL과 희망 납기만 채워 보내 주세요."
+          : KAKAO_HINT_DEFAULT;
+        hint.classList.toggle("is-ok", ok);
+      });
+    });
+  });
 
   var dialog = document.getElementById("quote");
   if (!dialog) return;
@@ -15,27 +77,31 @@
   var noteEl = document.getElementById("result-note");
   var mailEl = document.getElementById("result-mail");
   var copyEl = document.getElementById("result-copy");
+  var kakaoEl = document.getElementById("result-kakao");
   var statusEl = document.getElementById("result-status");
   var backEl = document.getElementById("result-back");
   var contactEl = document.getElementById("q-contact");
   var timelineEl = document.getElementById("q-timeline");
   var noteInput = document.getElementById("q-note");
   var MAILTO = "jsy41543665@gmail.com";
-  var KAKAO = "http://pf.kakao.com/_npNeX";
   var lastFocus = null;
 
-  /* Kakao channel: a second way to carry the finished estimate into a chat.
-     Injected here so every page that ships this dialog gets the same link. */
-  var actionsEl = dialog.querySelector(".result-actions");
-  if (actionsEl && !actionsEl.querySelector("[data-kakao]")) {
-    var kakaoEl = document.createElement("a");
-    kakaoEl.className = "btn btn-kakao";
-    kakaoEl.href = KAKAO;
-    kakaoEl.target = "_blank";
-    kakaoEl.rel = "noopener noreferrer";
-    kakaoEl.setAttribute("data-kakao", "");
-    kakaoEl.textContent = "카카오톡 1:1 상담";
-    actionsEl.appendChild(kakaoEl);
+  function track(name, params) {
+    if (window.qarko && typeof window.qarko.track === "function") {
+      window.qarko.track(name, params);
+    }
+  }
+
+  /* Which block the visitor pressed, so a click can be attributed to the first
+     screen, the closing band, or the header without extra markup per page. */
+  function surfaceOf(el) {
+    if (!el || !el.closest) return "inline";
+    if (el.closest(".hero")) return "hero";
+    if (el.closest(".page-hero")) return "page_hero";
+    if (el.closest(".cta-band")) return "cta_band";
+    if (el.closest(".site-head")) return "header";
+    if (el.closest(".site-foot")) return "footer";
+    return "inline";
   }
 
   var PROJECT_LABEL = {
@@ -255,7 +321,17 @@
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
     mailEl.setAttribute("data-summary", body);
+    if (kakaoEl) kakaoEl.setAttribute("data-summary", body);
     statusEl.textContent = "";
+
+    track("quote_submit", {
+      project: data.project,
+      budget: data.budget,
+      timeline: data.timeline,
+      estimate_min: est.min,
+      estimate_max: est.max,
+      estimate_days: est.days
+    });
 
     dialog.classList.add("is-done");
     amountEl.focus();
@@ -269,6 +345,7 @@
       dialog.setAttribute("open", "");
     }
     document.body.classList.add("quote-open");
+    track("quote_start", { surface: surfaceOf(trigger) });
     window.setTimeout(function () {
       if (dialog.classList.contains("is-done")) {
         amountEl.focus();
@@ -333,44 +410,30 @@
 
   mailEl.addEventListener("click", function () {
     statusEl.textContent = "메일 앱이 열립니다. 보낸 뒤 이 창은 닫으셔도 됩니다.";
+    track("contact_click", { channel: "mail", surface: "quote_result" });
   });
-
-  function copyFallback(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.top = "-1000px";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    var ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (err) {
-      ok = false;
-    }
-    document.body.removeChild(area);
-    return ok;
-  }
 
   copyEl.addEventListener("click", function () {
-    var text = mailEl.getAttribute("data-summary") || "";
-    var done = function () {
-      statusEl.textContent = "복사했습니다. 메일이나 카카오톡에 붙여넣어 보내 주세요.";
-    };
-    var fail = function () {
-      statusEl.textContent = "복사가 막혔습니다. " + MAILTO + " 로 내용을 보내 주세요.";
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () {
-        if (copyFallback(text)) done();
-        else fail();
-      });
-    } else if (copyFallback(text)) {
-      done();
-    } else {
-      fail();
-    }
+    copySummary(mailEl.getAttribute("data-summary") || "").then(function (ok) {
+      statusEl.textContent = ok
+        ? "복사했습니다. 메일이나 카카오톡에 붙여넣어 보내 주세요."
+        : "복사가 막혔습니다. " + MAILTO + " 로 내용을 보내 주세요.";
+    });
+    track("contact_click", { channel: "copy", surface: "quote_result" });
   });
+
+  /* The main path out of the result: copy the finished estimate, then open the
+     Kakao channel in the same tap so it only needs a paste. The anchor keeps its
+     href, so a middle click or a blocked popup still lands on the channel. */
+  if (kakaoEl) {
+    kakaoEl.addEventListener("click", function () {
+      var text = mailEl.getAttribute("data-summary") || "";
+      copySummary(text).then(function (ok) {
+        statusEl.textContent = ok
+          ? "견적 내용을 복사했습니다. 카카오톡 대화창에 붙여넣어 보내 주세요."
+          : "카카오톡이 열립니다. ‘내용만 복사’로 견적을 복사해 붙여넣어 주세요.";
+      });
+      track("contact_click", { channel: "kakao", surface: "quote_result" });
+    });
+  }
 })();
